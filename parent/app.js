@@ -1,6 +1,12 @@
 import { fb, $, t, esc, store, start, onLang, kidRow, watchChildren, doc, setDoc } from "../assets/common.js";
 
 let kids = [];
+// One check-in per phone: this device keeps the same entry, so a changed name or phone number replaces the old one.
+function deviceId(phone){
+  let id = store.get("lc_dev");
+  if (!id) { id = "d" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10); store.set("lc_dev", id); }
+  return store.get("lc_dev") ? id : "p" + phone;
+}
 const me = () => { try { return JSON.parse(store.get("lc_parent") || "null"); } catch(e){ return null; } };
 
 function render(){
@@ -22,7 +28,7 @@ $("pForm").onsubmit = async e => {
   $("pErr").textContent = "";
   store.set("lc_parent", JSON.stringify({ name, phone }));
   render();
-  if (fb) try { await setDoc(doc(fb.db, "parents", phone), { name, phone, at: Date.now() }); } catch(err) {}
+  if (fb) try { await setDoc(doc(fb.db, "parents", deviceId(phone)), { name, phone, at: Date.now() }); } catch(err) {}
 };
 $("pChange").onclick = e => {
   e.preventDefault();
