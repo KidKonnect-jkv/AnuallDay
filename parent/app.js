@@ -1,4 +1,4 @@
-import { fb, $, t, esc, store, start, onLang, kidRow, watchChildren, collection, addDoc } from "../assets/common.js";
+import { fb, $, t, esc, store, start, onLang, kidRow, watchChildren, doc, setDoc } from "../assets/common.js";
 
 let kids = [];
 const me = () => { try { return JSON.parse(store.get("lc_parent") || "null"); } catch(e){ return null; } };
@@ -22,7 +22,7 @@ $("pForm").onsubmit = async e => {
   $("pErr").textContent = "";
   store.set("lc_parent", JSON.stringify({ name, phone }));
   render();
-  if (fb) try { await addDoc(collection(fb.db, "parents"), { name, phone, at: Date.now() }); } catch(err) {}
+  if (fb) try { await setDoc(doc(fb.db, "parents", phone), { name, phone, at: Date.now() }); } catch(err) {}
 };
 $("pChange").onclick = e => {
   e.preventDefault();

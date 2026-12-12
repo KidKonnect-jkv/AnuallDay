@@ -1,4 +1,4 @@
-import { fb, $, t, esc, start, watchParents, parentRows, addDoc, onLang, kidRow, watchChildren, fillSelect, CLASSES, SECS, toast, ask, save, clock, loginGate, logout, ADMIN_EMAILS, collection, doc, updateDoc, deleteDoc, onSnapshot, getDocs, writeBatch } from "../assets/common.js";
+import { fb, $, t, esc, start, confirmHandover, watchParents, parentRows, addDoc, onLang, kidRow, watchChildren, fillSelect, CLASSES, SECS, toast, ask, save, clock, loginGate, logout, ADMIN_EMAILS, collection, doc, updateDoc, deleteDoc, onSnapshot, getDocs, writeBatch } from "../assets/common.js";
 
 let kids = [], parents = [], user = null, fStatus = "all", started = false;
 const isAdmin = u => !!u && ADMIN_EMAILS.map(e => e.toLowerCase()).includes(String(u.email).toLowerCase());
@@ -28,7 +28,7 @@ document.addEventListener("click", e => {
   const b = e.target.closest("[data-act]"); if (!b) return;
   const k = kids.find(x => x.id === b.dataset.id); if (!k) return;
   const ref = doc(fb.db, "children", k.id);
-  if (b.dataset.act === "found") save(() => updateDoc(ref, { status: "reunited", foundAt: Date.now(), foundBy: user.email }));
+  if (b.dataset.act === "found") confirmHandover(k, () => save(() => updateDoc(ref, { status: "reunited", foundAt: Date.now(), foundBy: user.email })));
   if (b.dataset.act === "back") save(() => updateDoc(ref, { status: "waiting" }));
   if (b.dataset.act === "edit") openEdit(k);
   if (b.dataset.act === "del") ask(t("delQ"), t("delT"), () => save(() => deleteDoc(ref)));

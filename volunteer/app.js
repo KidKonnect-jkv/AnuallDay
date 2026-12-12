@@ -1,4 +1,4 @@
-import { fb, $, t, esc, start, watchParents, parentRows, onLang, kidRow, watchChildren, fillSelect, CLASSES, SECS, toast, save, loginGate, logout, collection, addDoc, doc, updateDoc, deleteDoc } from "../assets/common.js";
+import { fb, $, t, esc, start, confirmHandover, watchParents, parentRows, onLang, kidRow, watchChildren, fillSelect, CLASSES, SECS, toast, save, loginGate, logout, collection, addDoc, doc, updateDoc, deleteDoc } from "../assets/common.js";
 
 let kids = [], parents = [], user = null, unwatch = null;
 
@@ -25,8 +25,8 @@ document.addEventListener("click", e => {
   const b = e.target.closest("[data-act=found]"); if (!b) return;
   const k = kids.find(x => x.id === b.dataset.id); if (!k) return;
   const ref = doc(fb.db, "children", k.id);
-  save(() => updateDoc(ref, { status: "reunited", foundAt: Date.now(), foundBy: user.email }))
-    .then(ok => ok && toast(k.name + " " + t("handed"), () => save(() => updateDoc(ref, { status: "waiting" }))));
+  confirmHandover(k, () => save(() => updateDoc(ref, { status: "reunited", foundAt: Date.now(), foundBy: user.email }))
+    .then(ok => ok && toast(k.name + " " + t("handed"), () => save(() => updateDoc(ref, { status: "waiting" })))));
 });
 $("outBtn").onclick = logout;
 $("vpSearch").oninput = render;

@@ -42,15 +42,16 @@ service cloud.firestore {
 
     // Parent check-ins. Parents can only add their own.
     // Volunteers and the teacher/principal login can see them; only the teacher/principal login can clear them.
+    // One entry per phone number: the document id is the phone number, so checking in again just updates it.
     match /parents/{id} {
-      allow create: if request.resource.data.keys().hasOnly(['name','phone','at'])
+      allow create, update: if request.resource.data.keys().hasOnly(['name','phone','at'])
+        && request.resource.data.phone == id
         && validText(request.resource.data.name, 60)
         && request.resource.data.phone is string
         && request.resource.data.phone.matches('^[0-9]{10,13}$')
         && request.resource.data.at is number;
       allow read: if signedIn();
       allow delete: if isAdmin();
-      allow update: if false;
     }
   }
 }
