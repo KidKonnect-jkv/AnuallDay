@@ -8,7 +8,7 @@ service cloud.firestore {
       return request.auth != null && request.auth.token.email != null;
     }
     function isAdmin() {
-      return signedIn() && request.auth.token.email.lower() == 'principal@yourschool.in';
+      return signedIn() && request.auth.token.email.lower() == 'admin@jkv.in';
     }
     function validText(v, max) {
       return v is string && v.size() > 0 && v.size() <= max;

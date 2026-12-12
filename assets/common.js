@@ -21,8 +21,8 @@ const T = {
   vHead:"Add a found child",cName:"Child's name",class:"Class",section:"Section",note:"Where found (optional)",add:"Add to list",waitingNow:"Waiting now",
   waiting:"Waiting",reunited:"Reunited",parents:"Parents checked in",filter:"Filter",all:"All",allC:"All classes",allS:"All sections",choose:"Choose",time:"Time",
   reset:"Clear everything after the event",undo:"Undo",cancel:"Cancel",confirm:"Yes",found:"Handed to parent",del:"Delete",back:"Back to waiting",
-  signIn:"Sign in",signInV:"Sign in with the volunteer account given by the school.",signInA:"Sign in with your teacher account.",email:"Email",password:"Password",signOut:"Sign out",
-  wrongLogin:"Wrong email or password.",notAdmin:"This account is not on the teacher list. Sign out and use a teacher account.",
+  signIn:"Sign in",signInV:"Sign in with the volunteer username and password given by the school.",signInA:"Sign in with the teacher/admin username and password.",email:"Username",password:"Password",signOut:"Sign out",
+  wrongLogin:"Wrong username or password.",notAdmin:"This account is not on the teacher list. Sign out and use a teacher account.",
   needName:"Please enter your name.",needPhone:"Please enter a 10-digit phone number.",needChild:"Please enter the child's name, class and section.",
   added:"added to the list",handed:"marked as handed to parent",ago:"min ago",now:"just now",
   resetQ:"Clear everything?",resetT:"This deletes all children and parent check-ins. Use it only after the event is over.",
@@ -37,8 +37,8 @@ const T = {
   vHead:"ಸಿಕ್ಕ ಮಗುವನ್ನು ಸೇರಿಸಿ",cName:"ಮಗುವಿನ ಹೆಸರು",class:"ತರಗತಿ",section:"ವಿಭಾಗ",note:"ಎಲ್ಲಿ ಸಿಕ್ಕಿತು (ಐಚ್ಛಿಕ)",add:"ಪಟ್ಟಿಗೆ ಸೇರಿಸಿ",waitingNow:"ಈಗ ಕಾಯುತ್ತಿರುವವರು",
   waiting:"ಕಾಯುತ್ತಿದ್ದಾರೆ",reunited:"ಪೋಷಕರಿಗೆ ಒಪ್ಪಿಸಲಾಗಿದೆ",parents:"ನೋಂದಾಯಿಸಿದ ಪೋಷಕರು",filter:"ಫಿಲ್ಟರ್",all:"ಎಲ್ಲಾ",allC:"ಎಲ್ಲಾ ತರಗತಿಗಳು",allS:"ಎಲ್ಲಾ ವಿಭಾಗಗಳು",choose:"ಆಯ್ಕೆಮಾಡಿ",time:"ಸಮಯ",
   reset:"ಕಾರ್ಯಕ್ರಮದ ನಂತರ ಎಲ್ಲವನ್ನೂ ಅಳಿಸಿ",undo:"ರದ್ದುಮಾಡಿ",cancel:"ರದ್ದು",confirm:"ಹೌದು",found:"ಪೋಷಕರಿಗೆ ಒಪ್ಪಿಸಲಾಗಿದೆ",del:"ಅಳಿಸಿ",back:"ಮತ್ತೆ ಕಾಯುವಿಕೆಗೆ",
-  signIn:"ಸೈನ್ ಇನ್",signInV:"ಶಾಲೆ ನೀಡಿದ ಸ್ವಯಂಸೇವಕರ ಖಾತೆಯಿಂದ ಸೈನ್ ಇನ್ ಮಾಡಿ.",signInA:"ನಿಮ್ಮ ಶಿಕ್ಷಕರ ಖಾತೆಯಿಂದ ಸೈನ್ ಇನ್ ಮಾಡಿ.",email:"ಇಮೇಲ್",password:"ಪಾಸ್‌ವರ್ಡ್",signOut:"ಸೈನ್ ಔಟ್",
-  wrongLogin:"ತಪ್ಪಾದ ಇಮೇಲ್ ಅಥವಾ ಪಾಸ್‌ವರ್ಡ್.",notAdmin:"ಈ ಖಾತೆ ಶಿಕ್ಷಕರ ಪಟ್ಟಿಯಲ್ಲಿಲ್ಲ. ಸೈನ್ ಔಟ್ ಮಾಡಿ ಶಿಕ್ಷಕರ ಖಾತೆ ಬಳಸಿ.",
+  signIn:"ಸೈನ್ ಇನ್",signInV:"ಶಾಲೆ ನೀಡಿದ ಸ್ವಯಂಸೇವಕರ ಬಳಕೆದಾರ ಹೆಸರು ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್‌ನಿಂದ ಸೈನ್ ಇನ್ ಮಾಡಿ.",signInA:"ಶಿಕ್ಷಕರ/ನಿರ್ವಾಹಕರ ಬಳಕೆದಾರ ಹೆಸರು ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್‌ನಿಂದ ಸೈನ್ ಇನ್ ಮಾಡಿ.",email:"ಬಳಕೆದಾರ ಹೆಸರು",password:"ಪಾಸ್‌ವರ್ಡ್",signOut:"ಸೈನ್ ಔಟ್",
+  wrongLogin:"ತಪ್ಪಾದ ಬಳಕೆದಾರ ಹೆಸರು ಅಥವಾ ಪಾಸ್‌ವರ್ಡ್.",notAdmin:"ಈ ಖಾತೆ ಶಿಕ್ಷಕರ ಪಟ್ಟಿಯಲ್ಲಿಲ್ಲ. ಸೈನ್ ಔಟ್ ಮಾಡಿ ಶಿಕ್ಷಕರ ಖಾತೆ ಬಳಸಿ.",
   needName:"ದಯವಿಟ್ಟು ನಿಮ್ಮ ಹೆಸರನ್ನು ನಮೂದಿಸಿ.",needPhone:"ದಯವಿಟ್ಟು 10 ಅಂಕಿಯ ಫೋನ್ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ.",needChild:"ಮಗುವಿನ ಹೆಸರು, ತರಗತಿ ಮತ್ತು ವಿಭಾಗವನ್ನು ನಮೂದಿಸಿ.",
   added:"ಪಟ್ಟಿಗೆ ಸೇರಿಸಲಾಗಿದೆ",handed:"ಪೋಷಕರಿಗೆ ಒಪ್ಪಿಸಲಾಗಿದೆ ಎಂದು ಗುರುತಿಸಲಾಗಿದೆ",ago:"ನಿಮಿಷಗಳ ಹಿಂದೆ",now:"ಈಗಷ್ಟೇ",
   resetQ:"ಎಲ್ಲವನ್ನೂ ಅಳಿಸಬೇಕೆ?",resetT:"ಇದು ಎಲ್ಲಾ ಮಕ್ಕಳು ಮತ್ತು ಪೋಷಕರ ನೋಂದಣಿಗಳನ್ನು ಅಳಿಸುತ್ತದೆ. ಕಾರ್ಯಕ್ರಮ ಮುಗಿದ ನಂತರ ಮಾತ್ರ ಬಳಸಿ.",
@@ -104,14 +104,17 @@ export function watchChildren(cb){
   return onSnapshot(collection(fb.db, "children"), s => { clearTimeout(timer); banner(null); cb(s.docs.map(d => ({ ...d.data(), id: d.id })).sort((a,b) => b.addedAt - a.addedAt)); }, () => { clearTimeout(timer); banner("noconn"); });
 }
 
-// Email/password sign-in card for volunteers and teachers. onUser(user|null).
+// The "Username" box takes the full login, e.g. admin@jkv.in.
+const toEmail = u => String(u).trim().toLowerCase();
+
+// Username/password sign-in card for volunteers and teachers. onUser(user|null).
 export function loginGate(gateEl, hintKey, onUser){
-  gateEl.innerHTML = `<h1 data-t="signIn"></h1><p class="mute" data-t="${hintKey}"></p><form id="lf" novalidate><label for="lEmail" data-t="email"></label><input id="lEmail" type="email" autocomplete="username"><label for="lPass" data-t="password"></label><input id="lPass" type="password" autocomplete="current-password"><div class="err" id="lErr"></div><button class="btn" data-t="signIn"></button></form>`;
+  gateEl.innerHTML = `<h1 data-t="signIn"></h1><p class="mute" data-t="${hintKey}"></p><form id="lf" novalidate><label for="lEmail" data-t="email"></label><input id="lEmail" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"><label for="lPass" data-t="password"></label><input id="lPass" type="password" autocomplete="current-password"><div class="err" id="lErr"></div><button class="btn" data-t="signIn"></button></form>`;
   applyLang();
   $("lf").onsubmit = async e => {
     e.preventDefault(); $("lErr").textContent = "";
     if (!fb) return $("lErr").textContent = t("setup");
-    try { await signInWithEmailAndPassword(fb.auth, $("lEmail").value.trim(), $("lPass").value); }
+    try { await signInWithEmailAndPassword(fb.auth, toEmail($("lEmail").value), $("lPass").value); }
     catch(err){ $("lErr").textContent = t("wrongLogin"); }
   };
   if (fb) onAuthStateChanged(fb.auth, u => onUser(u)); else onUser(null);

@@ -1,19 +1,19 @@
 /* VOICE: calm, reassuring school help desk; plain words, big type.
-   IDEA: a school-portal card app (EduPass-like): blue header, white cards, one task per screen.
+   IDEA: a school-portal card app (EduPass-like) wearing the school crest: indigo header with a gold rule, white cards, one task per screen.
    PICTURE: the live list of waiting children is the page itself, large name cards.
-   COLOUR and TYPE: school blue #1d4ed8 dominant, white cards, warm amber for waiting, green for reunited; Noto Sans + Noto Sans Kannada.
+   COLOUR and TYPE: crest indigo #2b2d8e dominant, crest gold #f6b80f accent, warm cream ground; Noto Sans + Noto Sans Kannada.
    LAYOUT: one column up to 720px, sticky header with role tabs and language switch. */
-:root{color-scheme:light dark;--bg:light-dark(#eef3fb,#0d1526);--card:light-dark(#fff,#16213a);--ink:light-dark(#0f172a,#e8eefb);--mute:light-dark(#5b6782,#9fb0d0);--line:light-dark(#d9e2f2,#26355a);--blue:#1d4ed8;--blue2:light-dark(#e3ebfd,#1c2d57);--amber:light-dark(#b45309,#fbbf24);--amberbg:light-dark(#fff4e0,#3a2a0c);--green:light-dark(#15803d,#4ade80);--greenbg:light-dark(#e6f6ec,#0f3020);--red:light-dark(#b91c1c,#f87171)}
+:root{color-scheme:light dark;--bg:light-dark(#fbf7ec,#121331);--card:light-dark(#fff,#1c1d45);--ink:light-dark(#17183d,#eeeefb);--mute:light-dark(#5d5f86,#a9abd6);--line:light-dark(#ebe3cc,#2f3170);--blue:light-dark(#2b2d8e,#6f72e0);--blue2:light-dark(#ecebfa,#2a2c66);--gold:#f6b80f;--amber:light-dark(#b45309,#fbbf24);--amberbg:light-dark(#fff4e0,#3a2a0c);--green:light-dark(#15803d,#4ade80);--greenbg:light-dark(#e6f6ec,#0f3020);--red:light-dark(#b91c1c,#f87171)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Noto Sans","Noto Sans Kannada",system-ui,sans-serif;overflow-x:clip}
-header{background:var(--blue);color:#fff;position:sticky;top:0;z-index:5;box-shadow:0 2px 10px #0003}
+header{background:#2b2d8e;color:#fff;border-bottom:4px solid var(--gold);position:sticky;top:0;z-index:5;box-shadow:0 2px 10px #0003}
 .hd{max-width:760px;margin:auto;padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.logo{width:40px;height:40px;border-radius:12px;background:#fff;display:grid;place-items:center;flex:none}
+.logo{width:56px;height:56px;border-radius:50%;background:#fff;flex:none;box-shadow:0 0 0 3px var(--gold);object-fit:cover}
 .ttl{flex:1}.ttl b{display:block;font-size:19px;line-height:1.2}.ttl span{font-size:14px;opacity:.85}
 .lang{display:flex;background:#ffffff26;border-radius:999px;padding:3px}
 .lang button{border:0;background:none;color:#fff;font:inherit;font-size:15px;padding:8px 14px;border-radius:999px;min-height:40px;cursor:pointer}
-.lang button[aria-pressed=true]{background:#fff;color:var(--blue);font-weight:700}
+.lang button[aria-pressed=true]{background:var(--gold);color:#17183d;font-weight:700}
 main{max-width:760px;margin:auto;padding:18px 16px 60px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px;box-shadow:0 1px 3px #0f172a12}
 h1{font-size:clamp(24px,6vw,32px);line-height:1.15;margin:0 0 6px;text-wrap:balance}
@@ -21,9 +21,9 @@ h2{font-size:20px;margin:0 0 12px}
 p{margin:0 0 12px}.mute{color:var(--mute);font-size:15px}
 label{display:block;font-weight:600;margin:14px 0 6px}
 input,select{width:100%;font:inherit;font-size:18px;padding:14px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);min-height:54px}
-input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid #60a5fa;outline-offset:2px}
+input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;font:inherit;font-weight:700;font-size:18px;padding:14px 20px;min-height:54px;cursor:pointer;background:var(--blue);color:#fff;width:100%;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;font:inherit;font-weight:700;font-size:18px;padding:14px 20px;min-height:54px;cursor:pointer;background:var(--blue);color:#fff;width:100%;margin-top:18px;box-shadow:inset 0 -4px 0 #0000002e}
 .btn.sec{background:var(--blue2);color:var(--ink)}.btn.ok{background:#15803d}.btn.bad{background:#b91c1c}
 .btn.sm{width:auto;margin:0;font-size:15px;padding:10px 14px;min-height:44px}
 .btn:disabled{opacity:.5}
@@ -44,7 +44,7 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid 
 .empty{text-align:center;padding:26px 10px;color:var(--mute)}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px}
 .chips button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;font:inherit;font-weight:600;padding:8px 16px;min-height:44px;cursor:pointer}
-.chips button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.chips button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#17183d}
 .live{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--mute)}
 .live i{width:9px;height:9px;border-radius:50%;background:#22c55e;animation:p 2s infinite}
 @keyframes p{50%{opacity:.3}}@media(prefers-reduced-motion:reduce){.live i{animation:none}}
