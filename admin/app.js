@@ -1,4 +1,4 @@
-import { fb, $, t, esc, start, confirmHandover, watchParents, parentRows, addDoc, onLang, kidRow, watchChildren, fillSelect, CLASSES, SECS, toast, ask, save, clock, loginGate, logout, ADMIN_EMAILS, collection, doc, updateDoc, deleteDoc, onSnapshot, getDocs, writeBatch } from "../assets/common.js";
+import { fb, $, t, esc, start, checkPassword, confirmHandover, watchParents, parentRows, addDoc, onLang, kidRow, watchChildren, fillSelect, CLASSES, SECS, toast, ask, save, clock, loginGate, logout, ADMIN_EMAILS, collection, doc, updateDoc, deleteDoc, onSnapshot, getDocs, writeBatch } from "../assets/common.js";
 
 let kids = [], parents = [], user = null, fStatus = "all", started = false;
 const isAdmin = u => !!u && ADMIN_EMAILS.map(e => e.toLowerCase()).includes(String(u.email).toLowerCase());
@@ -65,7 +65,16 @@ $("eForm").onsubmit = async e => {
 $("printBtn").onclick = () => window.print();
 $("outBtn").onclick = logout;
 $("apSearch").oninput = render;
-$("resetBtn").onclick = () => ask(t("resetQ"), t("resetT"), async () => {
+$("resetBtn").onclick = () => ask(t("resetQ"), t("resetT"), () => {
+  $("pwIn").value = ""; $("pwErr").textContent = ""; $("pwModal").classList.remove("hide"); $("pwIn").focus();
+});
+$("pwNo").onclick = () => $("pwModal").classList.add("hide");
+$("pwForm").onsubmit = async e => {
+  e.preventDefault();
+  $("pwErr").textContent = ""; $("pwYes").disabled = true;
+  try { await checkPassword($("pwIn").value); }
+  catch(err){ $("pwYes").disabled = false; $("pwErr").textContent = t("wrongPw"); return; }
+  $("pwYes").disabled = false; $("pwModal").classList.add("hide");
   const ok = await save(async () => {
     for (const name of ["children", "parents"]) {
       const snap = await getDocs(collection(fb.db, name));
@@ -77,7 +86,7 @@ $("resetBtn").onclick = () => ask(t("resetQ"), t("resetT"), async () => {
     }
   });
   if (ok) toast(t("cleared"));
-});
+};
 
 onLang(() => { fillSelect($("fClass"), CLASSES, "allC"); fillSelect($("fSec"), SECS, "allS"); ["aClass","eClass"].forEach(i => fillSelect($(i), CLASSES, "choose")); ["aSec","eSec"].forEach(i => fillSelect($(i), SECS, "choose")); render(); });
 start();

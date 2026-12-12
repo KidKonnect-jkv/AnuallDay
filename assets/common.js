@@ -1,13 +1,15 @@
 // Shared code for the parent, volunteer and admin apps.
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import { getFirestore, collection, doc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot, query, where, getDocs, writeBatch } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged, EmailAuthProvider, reauthenticateWithCredential } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import { firebaseConfig, ADMIN_EMAILS } from "./firebase-config.js";
 
 export const configured = !String(firebaseConfig.apiKey).includes("PASTE");
 let app = null;
 export const fb = configured ? (app = initializeApp(firebaseConfig), { db: getFirestore(app), auth: getAuth(app) }) : null;
 export { collection, doc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot, query, where, getDocs, writeBatch, signInWithEmailAndPassword, signOut, onAuthStateChanged, ADMIN_EMAILS };
+// Check the signed-in person's password again before a big action.
+export const checkPassword = pw => reauthenticateWithCredential(fb.auth.currentUser, EmailAuthProvider.credential(fb.auth.currentUser.email, pw));
 
 export const CLASSES = ["Pre-KG","LKG","UKG","1","2","3","4","5","6","7","8","9","10"];
 export const SECS = ["A","B","C","D","E","F"];
@@ -28,7 +30,7 @@ const T = {
   resetQ:"Clear everything?",resetT:"This deletes all children and parent check-ins. Use it only after the event is over.",
   delQ:"Delete this entry?",delT:"Use this only for a mistake. For a child who has gone home, tap Handed to parent instead.",
   cleared:"Everything cleared",saveFail:"Could not save. Check the internet and try again.",noWrite:"This account is not allowed to do that.",
-  qrHead:"Parent QR code",qrHelp:"Print this page and put it at the entrance and the help desk. Parents scan it with the phone camera.",print:"Print",edit:"Edit",editHead:"Edit child",save:"Save",saved:"Saved",aAdd:"Add a child",searchP:"Search parent name or phone",noParents:"No parents have checked in yet.",noMatchP:"No parent matches that search.",hand1Q:"Hand this child to the parent?",hand1T:"Check that the parent is the right person.",hand1Yes:"Yes, continue",hand2Q:"Please confirm again",hand2T:"Is {name} now with their parent? This removes the name from the parent list.",hand2Yes:"Yes, handed over"},
+  qrHead:"Parent QR code",qrHelp:"Print this page and put it at the entrance and the help desk. Parents scan it with the phone camera.",print:"Print",edit:"Edit",editHead:"Edit child",save:"Save",saved:"Saved",aAdd:"Add a child",searchP:"Search parent name or phone",noParents:"No parents have checked in yet.",noMatchP:"No parent matches that search.",hand1Q:"Hand this child to the parent?",hand1T:"Check that the parent is the right person.",hand1Yes:"Yes, continue",hand2Q:"Please confirm again",hand2T:"Is {name} now with their parent? This removes the name from the parent list.",hand2Yes:"Yes, handed over",pwHead:"Enter the admin password",pwText:"To clear everything, type the admin password again.",wrongPw:"Wrong password. Nothing was deleted.",clearNow:"Clear everything"},
  kn:{app:"ಕಳೆದುಹೋದ ಮಕ್ಕಳ ಸಹಾಯ ಕೇಂದ್ರ",parentApp:"ವಾರ್ಷಿಕೋತ್ಸವ · ಪೋಷಕರು",volunteerApp:"ವಾರ್ಷಿಕೋತ್ಸವ · ಸ್ವಯಂಸೇವಕರ ಕೇಂದ್ರ",adminApp:"ವಾರ್ಷಿಕೋತ್ಸವ · ಶಿಕ್ಷಕರ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್",
   setup:"ಈ ಆ್ಯಪ್ ಇನ್ನೂ Firebase ಗೆ ಸಂಪರ್ಕಗೊಂಡಿಲ್ಲ. README ನ ಹಂತ 2 ಅನುಸರಿಸಿ.",noconn:"ಪಟ್ಟಿಗೆ ಸಂಪರ್ಕ ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ ಪುಟವನ್ನು ರಿಫ್ರೆಶ್ ಮಾಡಿ.",
   pWelcome:"ನಿಮ್ಮ ಮಗುವನ್ನು ಹುಡುಕುತ್ತಿದ್ದೀರಾ?",pIntro:"ಸಹಾಯ ಕೇಂದ್ರದಲ್ಲಿ ಸುರಕ್ಷಿತವಾಗಿ ಕಾಯುತ್ತಿರುವ ಮಕ್ಕಳನ್ನು ನೋಡಲು ನಿಮ್ಮ ಹೆಸರು ಮತ್ತು ಫೋನ್ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ.",yourName:"ನಿಮ್ಮ ಹೆಸರು",phone:"ಫೋನ್ ಸಂಖ್ಯೆ",see:"ಪಟ್ಟಿ ನೋಡಿ",
@@ -44,7 +46,7 @@ const T = {
   resetQ:"ಎಲ್ಲವನ್ನೂ ಅಳಿಸಬೇಕೆ?",resetT:"ಇದು ಎಲ್ಲಾ ಮಕ್ಕಳು ಮತ್ತು ಪೋಷಕರ ನೋಂದಣಿಗಳನ್ನು ಅಳಿಸುತ್ತದೆ. ಕಾರ್ಯಕ್ರಮ ಮುಗಿದ ನಂತರ ಮಾತ್ರ ಬಳಸಿ.",
   delQ:"ಈ ನಮೂದನ್ನು ಅಳಿಸಬೇಕೆ?",delT:"ತಪ್ಪಾದ ನಮೂದಿಗೆ ಮಾತ್ರ ಬಳಸಿ. ಮನೆಗೆ ಹೋದ ಮಗುವಿಗೆ 'ಪೋಷಕರಿಗೆ ಒಪ್ಪಿಸಲಾಗಿದೆ' ಒತ್ತಿ.",
   cleared:"ಎಲ್ಲವನ್ನೂ ಅಳಿಸಲಾಗಿದೆ",saveFail:"ಉಳಿಸಲಾಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",noWrite:"ಈ ಖಾತೆಗೆ ಅದನ್ನು ಮಾಡಲು ಅನುಮತಿ ಇಲ್ಲ.",
-  qrHead:"ಪೋಷಕರ QR ಕೋಡ್",qrHelp:"ಈ ಪುಟವನ್ನು ಮುದ್ರಿಸಿ ಪ್ರವೇಶದ್ವಾರ ಮತ್ತು ಸಹಾಯ ಕೇಂದ್ರದಲ್ಲಿ ಇಡಿ. ಪೋಷಕರು ಫೋನ್ ಕ್ಯಾಮೆರಾದಿಂದ ಸ್ಕ್ಯಾನ್ ಮಾಡುತ್ತಾರೆ.",print:"ಮುದ್ರಿಸಿ",edit:"ತಿದ್ದು",editHead:"ಮಗುವಿನ ವಿವರ ತಿದ್ದಿ",save:"ಉಳಿಸಿ",saved:"ಉಳಿಸಲಾಗಿದೆ",aAdd:"ಮಗುವನ್ನು ಸೇರಿಸಿ",searchP:"ಪೋಷಕರ ಹೆಸರು ಅಥವಾ ಫೋನ್ ಹುಡುಕಿ",noParents:"ಇನ್ನೂ ಯಾವುದೇ ಪೋಷಕರು ನೋಂದಾಯಿಸಿಲ್ಲ.",noMatchP:"ಈ ಹುಡುಕಾಟಕ್ಕೆ ಯಾವುದೇ ಪೋಷಕರು ಸಿಗಲಿಲ್ಲ.",hand1Q:"ಈ ಮಗುವನ್ನು ಪೋಷಕರಿಗೆ ಒಪ್ಪಿಸಬೇಕೆ?",hand1T:"ಪೋಷಕರು ಸರಿಯಾದ ವ್ಯಕ್ತಿಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ.",hand1Yes:"ಹೌದು, ಮುಂದುವರಿಸಿ",hand2Q:"ದಯವಿಟ್ಟು ಮತ್ತೊಮ್ಮೆ ಖಚಿತಪಡಿಸಿ",hand2T:"{name} ಈಗ ಪೋಷಕರ ಜೊತೆ ಇದ್ದಾರೆಯೇ? ಇದು ಹೆಸರನ್ನು ಪೋಷಕರ ಪಟ್ಟಿಯಿಂದ ತೆಗೆದುಹಾಕುತ್ತದೆ.",hand2Yes:"ಹೌದು, ಒಪ್ಪಿಸಲಾಗಿದೆ"}
+  qrHead:"ಪೋಷಕರ QR ಕೋಡ್",qrHelp:"ಈ ಪುಟವನ್ನು ಮುದ್ರಿಸಿ ಪ್ರವೇಶದ್ವಾರ ಮತ್ತು ಸಹಾಯ ಕೇಂದ್ರದಲ್ಲಿ ಇಡಿ. ಪೋಷಕರು ಫೋನ್ ಕ್ಯಾಮೆರಾದಿಂದ ಸ್ಕ್ಯಾನ್ ಮಾಡುತ್ತಾರೆ.",print:"ಮುದ್ರಿಸಿ",edit:"ತಿದ್ದು",editHead:"ಮಗುವಿನ ವಿವರ ತಿದ್ದಿ",save:"ಉಳಿಸಿ",saved:"ಉಳಿಸಲಾಗಿದೆ",aAdd:"ಮಗುವನ್ನು ಸೇರಿಸಿ",searchP:"ಪೋಷಕರ ಹೆಸರು ಅಥವಾ ಫೋನ್ ಹುಡುಕಿ",noParents:"ಇನ್ನೂ ಯಾವುದೇ ಪೋಷಕರು ನೋಂದಾಯಿಸಿಲ್ಲ.",noMatchP:"ಈ ಹುಡುಕಾಟಕ್ಕೆ ಯಾವುದೇ ಪೋಷಕರು ಸಿಗಲಿಲ್ಲ.",hand1Q:"ಈ ಮಗುವನ್ನು ಪೋಷಕರಿಗೆ ಒಪ್ಪಿಸಬೇಕೆ?",hand1T:"ಪೋಷಕರು ಸರಿಯಾದ ವ್ಯಕ್ತಿಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ.",hand1Yes:"ಹೌದು, ಮುಂದುವರಿಸಿ",hand2Q:"ದಯವಿಟ್ಟು ಮತ್ತೊಮ್ಮೆ ಖಚಿತಪಡಿಸಿ",hand2T:"{name} ಈಗ ಪೋಷಕರ ಜೊತೆ ಇದ್ದಾರೆಯೇ? ಇದು ಹೆಸರನ್ನು ಪೋಷಕರ ಪಟ್ಟಿಯಿಂದ ತೆಗೆದುಹಾಕುತ್ತದೆ.",hand2Yes:"ಹೌದು, ಒಪ್ಪಿಸಲಾಗಿದೆ",pwHead:"ನಿರ್ವಾಹಕರ ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ",pwText:"ಎಲ್ಲವನ್ನೂ ಅಳಿಸಲು, ನಿರ್ವಾಹಕರ ಪಾಸ್‌ವರ್ಡ್ ಅನ್ನು ಮತ್ತೊಮ್ಮೆ ನಮೂದಿಸಿ.",wrongPw:"ತಪ್ಪಾದ ಪಾಸ್‌ವರ್ಡ್. ಏನನ್ನೂ ಅಳಿಸಲಾಗಿಲ್ಲ.",clearNow:"ಎಲ್ಲವನ್ನೂ ಅಳಿಸಿ"}
 };
 
 export const $ = id => document.getElementById(id);

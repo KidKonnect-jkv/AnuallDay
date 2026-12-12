@@ -41,6 +41,10 @@
 </main>
 <div id="toast" class="toast hide"><span id="tMsg"></span><button id="tUndo" data-t="undo">Undo</button></div>
 <div id="modal" class="modal hide"><div class="card"><h2 id="mTitle"></h2><p id="mText"></p><div class="row"><button class="btn sec" id="mNo" data-t="cancel">Cancel</button><button class="btn bad" id="mYes" data-t="confirm">Yes</button></div></div></div>
+<div id="pwModal" class="modal hide"><div class="card"><h2 data-t="pwHead"></h2><p data-t="pwText"></p><form id="pwForm" novalidate>
+   <label for="pwIn" data-t="password"></label><input id="pwIn" type="password" autocomplete="current-password">
+   <div class="err" id="pwErr"></div>
+   <div class="row"><button type="button" class="btn sec" id="pwNo" data-t="cancel"></button><button class="btn bad" id="pwYes" data-t="clearNow"></button></div></form></div></div>
 <div id="editModal" class="modal hide"><div class="card"><h2 data-t="editHead"></h2><form id="eForm" novalidate>
    <label for="eName" data-t="cName"></label><input id="eName" autocomplete="off" maxlength="60">
    <div class="row"><div><label for="eClass" data-t="class"></label><select id="eClass"></select></div>
