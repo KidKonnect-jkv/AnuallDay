@@ -1,0 +1,131 @@
+// Shared code for the parent, volunteer and admin apps.
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getFirestore, collection, doc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot, query, where, getDocs, writeBatch } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { firebaseConfig, ADMIN_EMAILS } from "./firebase-config.js";
+
+export const configured = !String(firebaseConfig.apiKey).includes("PASTE");
+let app = null;
+export const fb = configured ? (app = initializeApp(firebaseConfig), { db: getFirestore(app), auth: getAuth(app) }) : null;
+export { collection, doc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot, query, where, getDocs, writeBatch, signInWithEmailAndPassword, signOut, onAuthStateChanged, ADMIN_EMAILS };
+
+export const CLASSES = ["Pre-KG","LKG","UKG","1","2","3","4","5","6","7","8","9","10"];
+export const SECS = ["A","B","C","D","E","F"];
+
+const T = {
+ en:{app:"Lost child help desk",parentApp:"Annual Day · Parents",volunteerApp:"Annual Day · Volunteer desk",adminApp:"Annual Day · Teachers dashboard",
+  setup:"This app is not connected to Firebase yet. Follow step 2 in the README.",noconn:"Could not reach the live list. Check the internet and refresh.",
+  pWelcome:"Looking for your child?",pIntro:"Enter your name and phone number to see the children waiting safely at the help desk.",yourName:"Your name",phone:"Phone number",see:"See the list",
+  pHead:"Children at the help desk",pHow:"If your child is on this list, please come to the help desk with this screen. A volunteer is taking care of them.",change:"Change",search:"Search by name",live:"Updates live",
+  noKids:"No children are waiting right now.",noMatch:"No child with that name.",
+  vHead:"Add a found child",cName:"Child's name",class:"Class",section:"Section",note:"Where found (optional)",add:"Add to list",waitingNow:"Waiting now",
+  waiting:"Waiting",reunited:"Reunited",parents:"Parents checked in",filter:"Filter",all:"All",allC:"All classes",allS:"All sections",choose:"Choose",time:"Time",
+  reset:"Clear everything after the event",undo:"Undo",cancel:"Cancel",confirm:"Yes",found:"Handed to parent",del:"Delete",back:"Back to waiting",
+  signIn:"Sign in",signInV:"Sign in with the volunteer account given by the school.",signInA:"Sign in with your teacher account.",email:"Email",password:"Password",signOut:"Sign out",
+  wrongLogin:"Wrong email or password.",notAdmin:"This account is not on the teacher list. Sign out and use a teacher account.",
+  needName:"Please enter your name.",needPhone:"Please enter a 10-digit phone number.",needChild:"Please enter the child's name, class and section.",
+  added:"added to the list",handed:"marked as handed to parent",ago:"min ago",now:"just now",
+  resetQ:"Clear everything?",resetT:"This deletes all children and parent check-ins. Use it only after the event is over.",
+  delQ:"Delete this entry?",delT:"Use this only for a mistake. For a child who has gone home, tap Handed to parent instead.",
+  cleared:"Everything cleared",saveFail:"Could not save. Check the internet and try again.",noWrite:"This account is not allowed to do that.",
+  qrHead:"Parent QR code",qrHelp:"Print this page and put it at the entrance and the help desk. Parents scan it with the phone camera.",print:"Print",edit:"Edit",editHead:"Edit child",save:"Save",saved:"Saved",aAdd:"Add a child",searchP:"Search parent name or phone",noParents:"No parents have checked in yet.",noMatchP:"No parent matches that search."},
+ kn:{app:"ಕಳೆದುಹೋದ ಮಕ್ಕಳ ಸಹಾಯ ಕೇಂದ್ರ",parentApp:"ವಾರ್ಷಿಕೋತ್ಸವ · ಪೋಷಕರು",volunteerApp:"ವಾರ್ಷಿಕೋತ್ಸವ · ಸ್ವಯಂಸೇವಕರ ಕೇಂದ್ರ",adminApp:"ವಾರ್ಷಿಕೋತ್ಸವ · ಶಿಕ್ಷಕರ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್",
+  setup:"ಈ ಆ್ಯಪ್ ಇನ್ನೂ Firebase ಗೆ ಸಂಪರ್ಕಗೊಂಡಿಲ್ಲ. README ನ ಹಂತ 2 ಅನುಸರಿಸಿ.",noconn:"ಪಟ್ಟಿಗೆ ಸಂಪರ್ಕ ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ ಪುಟವನ್ನು ರಿಫ್ರೆಶ್ ಮಾಡಿ.",
+  pWelcome:"ನಿಮ್ಮ ಮಗುವನ್ನು ಹುಡುಕುತ್ತಿದ್ದೀರಾ?",pIntro:"ಸಹಾಯ ಕೇಂದ್ರದಲ್ಲಿ ಸುರಕ್ಷಿತವಾಗಿ ಕಾಯುತ್ತಿರುವ ಮಕ್ಕಳನ್ನು ನೋಡಲು ನಿಮ್ಮ ಹೆಸರು ಮತ್ತು ಫೋನ್ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ.",yourName:"ನಿಮ್ಮ ಹೆಸರು",phone:"ಫೋನ್ ಸಂಖ್ಯೆ",see:"ಪಟ್ಟಿ ನೋಡಿ",
+  pHead:"ಸಹಾಯ ಕೇಂದ್ರದಲ್ಲಿರುವ ಮಕ್ಕಳು",pHow:"ನಿಮ್ಮ ಮಗು ಈ ಪಟ್ಟಿಯಲ್ಲಿದ್ದರೆ, ಈ ಪರದೆಯೊಂದಿಗೆ ಸಹಾಯ ಕೇಂದ್ರಕ್ಕೆ ಬನ್ನಿ. ಸ್ವಯಂಸೇವಕರು ಮಗುವನ್ನು ನೋಡಿಕೊಳ್ಳುತ್ತಿದ್ದಾರೆ.",change:"ಬದಲಿಸಿ",search:"ಹೆಸರಿನಿಂದ ಹುಡುಕಿ",live:"ತಕ್ಷಣ ನವೀಕರಣಗೊಳ್ಳುತ್ತದೆ",
+  noKids:"ಈಗ ಯಾವುದೇ ಮಕ್ಕಳು ಕಾಯುತ್ತಿಲ್ಲ.",noMatch:"ಆ ಹೆಸರಿನ ಮಗು ಇಲ್ಲ.",
+  vHead:"ಸಿಕ್ಕ ಮಗುವನ್ನು ಸೇರಿಸಿ",cName:"ಮಗುವಿನ ಹೆಸರು",class:"ತರಗತಿ",section:"ವಿಭಾಗ",note:"ಎಲ್ಲಿ ಸಿಕ್ಕಿತು (ಐಚ್ಛಿಕ)",add:"ಪಟ್ಟಿಗೆ ಸೇರಿಸಿ",waitingNow:"ಈಗ ಕಾಯುತ್ತಿರುವವರು",
+  waiting:"ಕಾಯುತ್ತಿದ್ದಾರೆ",reunited:"ಪೋಷಕರಿಗೆ ಒಪ್ಪಿಸಲಾಗಿದೆ",parents:"ನೋಂದಾಯಿಸಿದ ಪೋಷಕರು",filter:"ಫಿಲ್ಟರ್",all:"ಎಲ್ಲಾ",allC:"ಎಲ್ಲಾ ತರಗತಿಗಳು",allS:"ಎಲ್ಲಾ ವಿಭಾಗಗಳು",choose:"ಆಯ್ಕೆಮಾಡಿ",time:"ಸಮಯ",
+  reset:"ಕಾರ್ಯಕ್ರಮದ ನಂತರ ಎಲ್ಲವನ್ನೂ ಅಳಿಸಿ",undo:"ರದ್ದುಮಾಡಿ",cancel:"ರದ್ದು",confirm:"ಹೌದು",found:"ಪೋಷಕರಿಗೆ ಒಪ್ಪಿಸಲಾಗಿದೆ",del:"ಅಳಿಸಿ",back:"ಮತ್ತೆ ಕಾಯುವಿಕೆಗೆ",
+  signIn:"ಸೈನ್ ಇನ್",signInV:"ಶಾಲೆ ನೀಡಿದ ಸ್ವಯಂಸೇವಕರ ಖಾತೆಯಿಂದ ಸೈನ್ ಇನ್ ಮಾಡಿ.",signInA:"ನಿಮ್ಮ ಶಿಕ್ಷಕರ ಖಾತೆಯಿಂದ ಸೈನ್ ಇನ್ ಮಾಡಿ.",email:"ಇಮೇಲ್",password:"ಪಾಸ್‌ವರ್ಡ್",signOut:"ಸೈನ್ ಔಟ್",
+  wrongLogin:"ತಪ್ಪಾದ ಇಮೇಲ್ ಅಥವಾ ಪಾಸ್‌ವರ್ಡ್.",notAdmin:"ಈ ಖಾತೆ ಶಿಕ್ಷಕರ ಪಟ್ಟಿಯಲ್ಲಿಲ್ಲ. ಸೈನ್ ಔಟ್ ಮಾಡಿ ಶಿಕ್ಷಕರ ಖಾತೆ ಬಳಸಿ.",
+  needName:"ದಯವಿಟ್ಟು ನಿಮ್ಮ ಹೆಸರನ್ನು ನಮೂದಿಸಿ.",needPhone:"ದಯವಿಟ್ಟು 10 ಅಂಕಿಯ ಫೋನ್ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ.",needChild:"ಮಗುವಿನ ಹೆಸರು, ತರಗತಿ ಮತ್ತು ವಿಭಾಗವನ್ನು ನಮೂದಿಸಿ.",
+  added:"ಪಟ್ಟಿಗೆ ಸೇರಿಸಲಾಗಿದೆ",handed:"ಪೋಷಕರಿಗೆ ಒಪ್ಪಿಸಲಾಗಿದೆ ಎಂದು ಗುರುತಿಸಲಾಗಿದೆ",ago:"ನಿಮಿಷಗಳ ಹಿಂದೆ",now:"ಈಗಷ್ಟೇ",
+  resetQ:"ಎಲ್ಲವನ್ನೂ ಅಳಿಸಬೇಕೆ?",resetT:"ಇದು ಎಲ್ಲಾ ಮಕ್ಕಳು ಮತ್ತು ಪೋಷಕರ ನೋಂದಣಿಗಳನ್ನು ಅಳಿಸುತ್ತದೆ. ಕಾರ್ಯಕ್ರಮ ಮುಗಿದ ನಂತರ ಮಾತ್ರ ಬಳಸಿ.",
+  delQ:"ಈ ನಮೂದನ್ನು ಅಳಿಸಬೇಕೆ?",delT:"ತಪ್ಪಾದ ನಮೂದಿಗೆ ಮಾತ್ರ ಬಳಸಿ. ಮನೆಗೆ ಹೋದ ಮಗುವಿಗೆ 'ಪೋಷಕರಿಗೆ ಒಪ್ಪಿಸಲಾಗಿದೆ' ಒತ್ತಿ.",
+  cleared:"ಎಲ್ಲವನ್ನೂ ಅಳಿಸಲಾಗಿದೆ",saveFail:"ಉಳಿಸಲಾಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",noWrite:"ಈ ಖಾತೆಗೆ ಅದನ್ನು ಮಾಡಲು ಅನುಮತಿ ಇಲ್ಲ.",
+  qrHead:"ಪೋಷಕರ QR ಕೋಡ್",qrHelp:"ಈ ಪುಟವನ್ನು ಮುದ್ರಿಸಿ ಪ್ರವೇಶದ್ವಾರ ಮತ್ತು ಸಹಾಯ ಕೇಂದ್ರದಲ್ಲಿ ಇಡಿ. ಪೋಷಕರು ಫೋನ್ ಕ್ಯಾಮೆರಾದಿಂದ ಸ್ಕ್ಯಾನ್ ಮಾಡುತ್ತಾರೆ.",print:"ಮುದ್ರಿಸಿ",edit:"ತಿದ್ದು",editHead:"ಮಗುವಿನ ವಿವರ ತಿದ್ದಿ",save:"ಉಳಿಸಿ",saved:"ಉಳಿಸಲಾಗಿದೆ",aAdd:"ಮಗುವನ್ನು ಸೇರಿಸಿ",searchP:"ಪೋಷಕರ ಹೆಸರು ಅಥವಾ ಫೋನ್ ಹುಡುಕಿ",noParents:"ಇನ್ನೂ ಯಾವುದೇ ಪೋಷಕರು ನೋಂದಾಯಿಸಿಲ್ಲ.",noMatchP:"ಈ ಹುಡುಕಾಟಕ್ಕೆ ಯಾವುದೇ ಪೋಷಕರು ಸಿಗಲಿಲ್ಲ."}
+};
+
+export const $ = id => document.getElementById(id);
+export const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+export const store = { get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch(e){} } };
+let lang = store.get("lc_lang") === "kn" ? "kn" : "en";
+export const t = k => T[lang][k] ?? T.en[k] ?? k;
+const listeners = [];
+export const onLang = fn => listeners.push(fn);
+
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-t]").forEach(e => e.textContent = t(e.dataset.t));
+  document.querySelectorAll("[data-tp]").forEach(e => e.placeholder = t(e.dataset.tp));
+  $("lEn").setAttribute("aria-pressed", lang === "en"); $("lKn").setAttribute("aria-pressed", lang === "kn");
+  document.title = t("app") + " · " + t(document.body.dataset.role + "App");
+  listeners.forEach(f => f());
+}
+export function start(){
+  $("lEn").onclick = () => { lang = "en"; store.set("lc_lang","en"); applyLang(); };
+  $("lKn").onclick = () => { lang = "kn"; store.set("lc_lang","kn"); applyLang(); };
+  $("mNo").onclick = () => $("modal").classList.add("hide");
+  $("tUndo").onclick = () => { $("toast").classList.add("hide"); if (undoFn) undoFn(); };
+  if (!configured) banner("setup");
+  applyLang();
+}
+export function banner(key){ const b = $("conn"); if (!key) return b.classList.add("hide"); b.dataset.t = key; b.textContent = t(key); b.classList.remove("hide"); }
+
+export function fillSelect(sel, list, firstKey){ const v = sel.value; sel.innerHTML = `<option value="">${esc(t(firstKey))}</option>` + list.map(x => `<option>${esc(x)}</option>`).join(""); sel.value = v; }
+
+export const ago = ms => { const m = Math.floor((Date.now() - ms) / 60000); return m < 1 ? t("now") : m + " " + t("ago"); };
+export const clock = ms => new Date(ms).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+
+// One child card. mode: "par" (parent, read only), "vol", "adm".
+export function kidRow(k, mode){
+  const done = k.status === "reunited", id = esc(k.id);
+  let acts = "";
+  if (mode === "vol") acts = `<div class="acts"><button class="btn ok sm" data-act="found" data-id="${id}">${esc(t("found"))}</button></div>`;
+  if (mode === "adm") acts = `<div class="acts">${done ? `<button class="btn sec sm" data-act="back" data-id="${id}">${esc(t("back"))}</button>` : `<button class="btn ok sm" data-act="found" data-id="${id}">${esc(t("found"))}</button>`}<button class="btn sec sm" data-act="edit" data-id="${id}">${esc(t("edit"))}</button><button class="btn sec sm" data-act="del" data-id="${id}">${esc(t("del"))}</button></div>`;
+  const st = mode === "adm" ? (done ? t("reunited") + " · " + clock(k.foundAt || k.addedAt) : t("waiting") + " · " + ago(k.addedAt)) : ago(k.addedAt);
+  return `<div class="kid${done ? " done" : ""}"><div class="av" aria-hidden="true">${esc(String(k.name || "?").trim().charAt(0).toUpperCase())}</div><div class="who"><div class="nm">${esc(k.name)}</div><span class="tag">${esc(t("class"))} ${esc(k.cls)}</span><span class="tag">${esc(t("section"))} ${esc(k.sec)}</span>${k.note && mode !== "par" ? `<div class="mute">${esc(k.note)}</div>` : ""}<div class="st">${esc(st)}</div></div>${acts}</div>`;
+}
+
+let toastTimer, undoFn = null;
+export function toast(msg, undo){ $("tMsg").textContent = msg; undoFn = undo || null; $("tUndo").classList.toggle("hide", !undo); $("toast").classList.remove("hide"); clearTimeout(toastTimer); toastTimer = setTimeout(() => $("toast").classList.add("hide"), 6000); }
+export function ask(title, text, yes){ $("mTitle").textContent = title; $("mText").textContent = text; $("modal").classList.remove("hide"); $("mYes").onclick = () => { $("modal").classList.add("hide"); yes(); }; }
+export async function save(fn){
+  if (!fb) { toast(t("setup")); return false; }
+  try { await fn(); return true; }
+  catch(e){ toast(e && e.code === "permission-denied" ? t("noWrite") : t("saveFail")); return false; }
+}
+
+// Live list of children, newest first. cb(list) on every change.
+export function watchChildren(cb){
+  if (!fb) return;
+  const timer = setTimeout(() => banner("noconn"), 10000);
+  return onSnapshot(collection(fb.db, "children"), s => { clearTimeout(timer); banner(null); cb(s.docs.map(d => ({ ...d.data(), id: d.id })).sort((a,b) => b.addedAt - a.addedAt)); }, () => { clearTimeout(timer); banner("noconn"); });
+}
+
+// Email/password sign-in card for volunteers and teachers. onUser(user|null).
+export function loginGate(gateEl, hintKey, onUser){
+  gateEl.innerHTML = `<h1 data-t="signIn"></h1><p class="mute" data-t="${hintKey}"></p><form id="lf" novalidate><label for="lEmail" data-t="email"></label><input id="lEmail" type="email" autocomplete="username"><label for="lPass" data-t="password"></label><input id="lPass" type="password" autocomplete="current-password"><div class="err" id="lErr"></div><button class="btn" data-t="signIn"></button></form>`;
+  applyLang();
+  $("lf").onsubmit = async e => {
+    e.preventDefault(); $("lErr").textContent = "";
+    if (!fb) return $("lErr").textContent = t("setup");
+    try { await signInWithEmailAndPassword(fb.auth, $("lEmail").value.trim(), $("lPass").value); }
+    catch(err){ $("lErr").textContent = t("wrongLogin"); }
+  };
+  if (fb) onAuthStateChanged(fb.auth, u => onUser(u)); else onUser(null);
+}
+// Live parent check-ins, newest first.
+export function watchParents(cb){
+  if (!fb) return;
+  return onSnapshot(collection(fb.db, "parents"), s => cb(s.docs.map(d => ({ ...d.data(), id: d.id })).sort((a, b) => b.at - a.at)), () => {});
+}
+// Parent rows for a table, filtered by a search box value.
+export function parentRows(list, q){
+  q = String(q || "").trim().toLowerCase();
+  const shown = list.filter(p => !q || String(p.name).toLowerCase().includes(q) || String(p.phone).includes(q.replace(/\D/g, "") || "~"));
+  if (!shown.length) return `<tr><td colspan="3" class="mute">${esc(t(list.length ? "noMatchP" : "noParents"))}</td></tr>`;
+  return shown.map(p => `<tr><td>${esc(p.name)}</td><td style="white-space:nowrap">${esc(p.phone)}</td><td style="white-space:nowrap">${esc(clock(p.at))}</td></tr>`).join("");
+}
+export const logout = () => fb && signOut(fb.auth);

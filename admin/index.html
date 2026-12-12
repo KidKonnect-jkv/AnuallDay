@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lost child help desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+</head>
+<body data-role="admin">
+<header><div class="hd">
+ <div class="logo" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3.2" fill="#1d4ed8"/><circle cx="16.5" cy="9" r="2.4" fill="#f59e0b"/><path d="M3 20c0-3.6 2.7-6 6-6s6 2.4 6 6z" fill="#1d4ed8"/><path d="M12.5 20c.3-3 1.9-5 4-5s3.7 2 4 5z" fill="#f59e0b"/></svg></div>
+ <div class="ttl"><b data-t="app">Lost child help desk</b><span data-t="adminApp"></span></div>
+ <button class="out hide" id="outBtn" data-t="signOut">Sign out</button>
+ <div class="lang" role="group" aria-label="Language"><button id="lEn" aria-pressed="true">English</button><button id="lKn" aria-pressed="false">ಕನ್ನಡ</button></div>
+</div></header>
+<main>
+<div id="conn" class="banner hide"></div>
+<div id="gate" class="card hide"></div>
+<div id="notAdmin" class="card hide"><p class="err" data-t="notAdmin"></p></div>
+<div id="body" class="hide">
+ <div class="stats"><div class="stat w"><b id="sW">0</b><span data-t="waiting"></span></div><div class="stat g"><b id="sR">0</b><span data-t="reunited"></span></div><div class="stat"><b id="sP">0</b><span data-t="parents"></span></div></div>
+ <div class="card"><h2 data-t="filter"></h2>
+  <div class="row"><div><label for="fClass" data-t="class"></label><select id="fClass"></select></div><div><label for="fSec" data-t="section"></label><select id="fSec"></select></div></div>
+  <div class="chips" id="fStat" role="group"><button data-v="all" aria-pressed="true" data-t="all"></button><button data-v="waiting" aria-pressed="false" data-t="waiting"></button><button data-v="reunited" aria-pressed="false" data-t="reunited"></button></div></div>
+ <div class="card"><h2 data-t="aAdd"></h2><form id="aForm" novalidate>
+   <label for="aName" data-t="cName"></label><input id="aName" autocomplete="off" maxlength="60">
+   <div class="row"><div><label for="aClass" data-t="class"></label><select id="aClass"></select></div>
+   <div><label for="aSec" data-t="section"></label><select id="aSec"></select></div></div>
+   <label for="aNote" data-t="note"></label><input id="aNote" autocomplete="off" maxlength="80">
+   <div class="err" id="aErr"></div>
+   <button class="btn" data-t="add"></button></form></div>
+ <div class="card"><div id="aKids"></div></div>
+ <div class="card"><h2 data-t="parents"></h2><input id="apSearch" type="search" data-tp="searchP"><div class="scroll"><table><thead><tr><th data-t="yourName"></th><th data-t="phone"></th><th data-t="time"></th></tr></thead><tbody id="aParents"></tbody></table></div></div>
+ <div class="card printme"><h2 data-t="qrHead"></h2><p class="mute" data-t="qrHelp"></p><div class="qr" id="qr"></div><p class="url" id="qrUrl"></p><button class="btn sec" id="printBtn" data-t="print"></button></div>
+ <div class="card"><button class="btn bad" id="resetBtn" data-t="reset"></button></div>
+</div>
+</main>
+<div id="toast" class="toast hide"><span id="tMsg"></span><button id="tUndo" data-t="undo">Undo</button></div>
+<div id="modal" class="modal hide"><div class="card"><h2 id="mTitle"></h2><p id="mText"></p><div class="row"><button class="btn sec" id="mNo" data-t="cancel">Cancel</button><button class="btn bad" id="mYes" data-t="confirm">Yes</button></div></div></div>
+<div id="editModal" class="modal hide"><div class="card"><h2 data-t="editHead"></h2><form id="eForm" novalidate>
+   <label for="eName" data-t="cName"></label><input id="eName" autocomplete="off" maxlength="60">
+   <div class="row"><div><label for="eClass" data-t="class"></label><select id="eClass"></select></div>
+   <div><label for="eSec" data-t="section"></label><select id="eSec"></select></div></div>
+   <label for="eNote" data-t="note"></label><input id="eNote" autocomplete="off" maxlength="80">
+   <div class="err" id="eErr"></div>
+   <div class="row"><button type="button" class="btn sec" id="eNo" data-t="cancel"></button><button class="btn" data-t="save"></button></div></form></div></div>
+<script type="module" src="app.js"></script>
+</body></html>

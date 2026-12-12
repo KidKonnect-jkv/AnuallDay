@@ -1,0 +1,56 @@
+rules_version = '2';
+// Paste this whole file into Firebase console > Firestore Database > Rules, then press Publish.
+// isAdmin() is the ONE shared teacher/principal login (same as assets/firebase-config.js).
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null && request.auth.token.email != null;
+    }
+    function isAdmin() {
+      return signedIn() && request.auth.token.email.lower() == 'principal@yourschool.in';
+    }
+    function validText(v, max) {
+      return v is string && v.size() > 0 && v.size() <= max;
+    }
+
+    // Lost children. Anyone (parents) can read the list.
+    // Volunteers (any signed-in account) can add children and mark them handed over.
+    // The teacher/principal login can also edit a child's name, class, section and note.
+    match /children/{id} {
+      allow read: if true;
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['name','cls','sec','note','status','addedAt','addedBy'])
+        && validText(request.resource.data.name, 60)
+        && validText(request.resource.data.cls, 10)
+        && validText(request.resource.data.sec, 5)
+        && request.resource.data.note is string && request.resource.data.note.size() <= 80
+        && request.resource.data.status == 'waiting';
+      allow update: if signedIn()
+        && request.resource.data.status in ['waiting','reunited']
+        && (
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','foundAt','foundBy'])
+          || (isAdmin()
+              && request.resource.data.keys().hasOnly(['name','cls','sec','note','status','addedAt','addedBy','foundAt','foundBy'])
+              && validText(request.resource.data.name, 60)
+              && validText(request.resource.data.cls, 10)
+              && validText(request.resource.data.sec, 5)
+              && request.resource.data.note is string && request.resource.data.note.size() <= 80)
+        );
+      allow delete: if signedIn();
+    }
+
+    // Parent check-ins. Parents can only add their own.
+    // Volunteers and the teacher/principal login can see them; only the teacher/principal login can clear them.
+    match /parents/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['name','phone','at'])
+        && validText(request.resource.data.name, 60)
+        && request.resource.data.phone is string
+        && request.resource.data.phone.matches('^[0-9]{10,13}$')
+        && request.resource.data.at is number;
+      allow read: if signedIn();
+      allow delete: if isAdmin();
+      allow update: if false;
+    }
+  }
+}
