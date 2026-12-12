@@ -12,5 +12,5 @@ export const firebaseConfig = {
 // The ONE shared login for teachers and the principal (admin dashboard).
 // Use the SAME email in firestore.rules (function isAdmin).
 export const ADMIN_EMAILS = [
-  "principal@yourschool.in"
+  "admin@jkv.in"
 ];
