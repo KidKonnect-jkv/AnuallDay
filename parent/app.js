@@ -11,7 +11,7 @@ const me = () => { try { return JSON.parse(store.get("lc_parent") || "null"); } 
 
 function render(){
   const p = me();
-  $("pGate").classList.toggle("hide", !!p); $("pList").classList.toggle("hide", !p);
+  $("pGate").classList.toggle("hide", !!p); $("reportGate").classList.toggle("hide", !!p); $("pList").classList.toggle("hide", !p);
   if (!p) return;
   $("pHi").textContent = p.name + " · " + p.phone;
   const q = $("pSearch").value.trim().toLowerCase();
