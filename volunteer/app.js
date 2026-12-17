@@ -1,6 +1,6 @@
-import { fb, $, t, esc, start, confirmHandover, watchParents, parentRows, onLang, kidRow, watchChildren, fillSelect, CLASSES, SECS, toast, save, loginGate, logout, collection, addDoc, doc, updateDoc, deleteDoc } from "../assets/common.js";
+import { fb, $, t, esc, start, mountReports, confirmHandover, watchParents, parentRows, onLang, kidRow, watchChildren, fillSelect, CLASSES, SECS, toast, save, loginGate, logout, collection, addDoc, doc, updateDoc, deleteDoc } from "../assets/common.js";
 
-let kids = [], parents = [], user = null, unwatch = null;
+let kids = [], parents = [], user = null, unwatch = null, reports = null;
 
 function render(){
   $("gate").classList.toggle("hide", !!user); $("body").classList.toggle("hide", !user); $("outBtn").classList.toggle("hide", !user);
@@ -35,6 +35,8 @@ onLang(() => { fillSelect($("cClass"), CLASSES, "choose"); fillSelect($("cSec"),
 start();
 loginGate($("gate"), "signInV", u => {
   user = u; render();
+  if (u && !reports) { reports = mountReports($("lrList"), id => deleteDoc(doc(fb.db, "lostReports", id))); }
   if (u && !unwatch) { unwatch = watchChildren(list => { kids = list; render(); }); watchParents(list => { parents = list; render(); }); }
 });
 setInterval(render, 60000);
+new MutationObserver(() => { $("lrCount").textContent = $("lrList").querySelectorAll(".kid").length; }).observe($("lrList"), { childList: true });

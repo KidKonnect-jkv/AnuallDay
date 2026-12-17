@@ -33,12 +33,14 @@
    <label for="aNote" data-t="note"></label><input id="aNote" autocomplete="off" maxlength="80">
    <div class="err" id="aErr"></div>
    <button class="btn" data-t="add"></button></form></div>
+ <div class="card"><h2><span data-t="lrList"></span> <span class="tag" id="lrCount">0</span></h2><div id="lrList"></div></div>
  <div class="card"><div id="aKids"></div></div>
  <div class="card"><h2 data-t="parents"></h2><input id="apSearch" type="search" data-tp="searchP"><div class="scroll"><table><thead><tr><th data-t="yourName"></th><th data-t="phone"></th><th data-t="time"></th></tr></thead><tbody id="aParents"></tbody></table></div></div>
  <div class="card printme"><h2 data-t="qrHead"></h2><p class="mute" data-t="qrHelp"></p><div class="qr" id="qr"></div><p class="url" id="qrUrl"></p><button class="btn sec" id="printBtn" data-t="print"></button></div>
  <div class="card"><button class="btn bad" id="resetBtn" data-t="reset"></button></div>
 </div>
 </main>
+<div id="zoom" class="zoom hide"><img id="zoomImg" alt=""></div>
 <div id="toast" class="toast hide"><span id="tMsg"></span><button id="tUndo" data-t="undo">Undo</button></div>
 <div id="modal" class="modal hide"><div class="card"><h2 id="mTitle"></h2><p id="mText"></p><div class="row"><button class="btn sec" id="mNo" data-t="cancel">Cancel</button><button class="btn bad" id="mYes" data-t="confirm">Yes</button></div></div></div>
 <div id="pwModal" class="modal hide"><div class="card"><h2 data-t="pwHead"></h2><p data-t="pwText"></p><form id="pwForm" novalidate>

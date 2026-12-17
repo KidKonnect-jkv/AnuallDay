@@ -34,6 +34,17 @@
   <p class="mute"><span id="pHi"></span> · <a href="#" id="pChange" data-t="change"></a></p>
   <input id="pSearch" type="search" data-tp="search"></div>
  <div class="card"><div class="live"><i></i><span data-t="live"></span></div><div id="pKids"></div></div>
+ <div class="card" id="lrCard"><h2 data-t="lrHead"></h2><p class="mute" data-t="lrIntro"></p>
+  <form id="rForm" novalidate>
+   <label for="rName" data-t="lrName"></label><input id="rName" autocomplete="off" maxlength="60">
+   <div class="row"><div><label for="rClass" data-t="class"></label><select id="rClass"></select></div>
+   <div><label for="rSec" data-t="section"></label><select id="rSec"></select></div></div>
+   <label for="rPhoto" data-t="lrPhoto"></label><input id="rPhoto" type="file" accept="image/*"><img id="rThumb" class="thumb hide" alt="">
+   <div class="err" id="rErr"></div>
+   <button class="btn" id="rBtn" data-t="lrSend"></button>
+  </form>
+  <div id="mine" class="hide"><h2 style="margin-top:20px" data-t="lrMine"></h2><p class="report" data-t="lrRemoveNote"></p><div id="mineList"></div></div>
+ </div>
 </div>
 </main>
 <div id="toast" class="toast hide"><span id="tMsg"></span><button id="tUndo" data-t="undo">Undo</button></div>

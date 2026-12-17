@@ -53,5 +53,23 @@ service cloud.firestore {
       allow read: if signedIn();
       allow delete: if isAdmin();
     }
+
+    // Lost-child reports made by parents (no login). Volunteers and admin see and remove them.
+    // A parent can mark their own report found (they keep its secret id on their phone).
+    match /lostReports/{id} {
+      allow create: if id.matches('^r[a-z0-9]{8,40}$')
+        && request.resource.data.keys().hasOnly(['name','cls','sec','photo','parentName','parentPhone','status','at'])
+        && validText(request.resource.data.name, 60)
+        && validText(request.resource.data.cls, 10)
+        && validText(request.resource.data.sec, 5)
+        && request.resource.data.photo is string && request.resource.data.photo.size() <= 250000
+        && validText(request.resource.data.parentName, 60)
+        && request.resource.data.parentPhone.matches('^[0-9]{10,13}$')
+        && request.resource.data.status == 'lost'
+        && request.resource.data.at is number;
+      allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','closedAt'])
+        && request.resource.data.status == 'found';
+      allow read, delete: if signedIn();
+    }
   }
 }

@@ -30,7 +30,7 @@ const T = {
   resetQ:"Clear everything?",resetT:"This deletes all children and parent check-ins. Use it only after the event is over.",
   delQ:"Delete this entry?",delT:"Use this only for a mistake. For a child who has gone home, tap Handed to parent instead.",
   cleared:"Everything cleared",saveFail:"Could not save. Check the internet and try again.",noWrite:"This account is not allowed to do that.",
-  qrHead:"Parent QR code",qrHelp:"Print this page and put it at the entrance and the help desk. Parents scan it with the phone camera.",print:"Print",edit:"Edit",editHead:"Edit child",save:"Save",saved:"Saved",aAdd:"Add a child",searchP:"Search parent name or phone",noParents:"No parents have checked in yet.",noMatchP:"No parent matches that search.",hand1Q:"Hand this child to the parent?",hand1T:"Check that the parent is the right person.",hand1Yes:"Yes, continue",hand2Q:"Please confirm again",hand2T:"Is {name} now with their parent? This removes the name from the parent list.",hand2Yes:"Yes, handed over",foundAt:"Found at",reportHead:"Found someone else's child?",reportText:"Please do not take the child away. Bring the child to the help desk or tell any volunteer straight away.",pwHead:"Enter the admin password",pwText:"To clear everything, type the admin password again.",wrongPw:"Wrong password. Nothing was deleted.",clearNow:"Clear everything"},
+  qrHead:"Parent QR code",qrHelp:"Print this page and put it at the entrance and the help desk. Parents scan it with the phone camera.",print:"Print",edit:"Edit",editHead:"Edit child",save:"Save",saved:"Saved",aAdd:"Add a child",searchP:"Search parent name or phone",noParents:"No parents have checked in yet.",noMatchP:"No parent matches that search.",hand1Q:"Hand this child to the parent?",hand1T:"Check that the parent is the right person.",hand1Yes:"Yes, continue",hand2Q:"Please confirm again",hand2T:"Is {name} now with their parent? This removes the name from the parent list.",hand2Yes:"Yes, handed over",foundAt:"Found at",lrHead:"Is your child lost?",lrIntro:"Can't find your child? Tell the volunteers here. They will look out for your child.",lrName:"Child's full name",lrPhoto:"Child's photo (optional)",lrSend:"Report lost child",lrSent:"Reported to the volunteers",lrMine:"Your reports",lrRemoveNote:"If you have found your child, please remove the name here.",lrFoundBtn:"Found, remove",lrRemoved:"Removed",lrList:"Lost-child reports from parents",lrNone:"No lost-child reports.",lrBy:"Parent",lrRemoveQ:"Remove this report?",lrRemoveT:"Only do this if the child has been found.",needLr:"Please enter the child's full name, class and section.",photoBig:"Could not use this photo. Try another one.",reportHead:"Found someone else's child?",reportText:"Please do not take the child away. Bring the child to the help desk or tell any volunteer straight away.",pwHead:"Enter the admin password",pwText:"To clear everything, type the admin password again.",wrongPw:"Wrong password. Nothing was deleted.",clearNow:"Clear everything"},
  kn:{app:"ಕಳೆದುಹೋದ ಮಕ್ಕಳ ಸಹಾಯ ಕೇಂದ್ರ",parentApp:"ವಾರ್ಷಿಕೋತ್ಸವ · ಪೋಷಕರು",volunteerApp:"ವಾರ್ಷಿಕೋತ್ಸವ · ಸ್ವಯಂಸೇವಕರ ಕೇಂದ್ರ",adminApp:"ವಾರ್ಷಿಕೋತ್ಸವ · ಶಿಕ್ಷಕರ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್",
   setup:"ಈ ಆ್ಯಪ್ ಇನ್ನೂ Firebase ಗೆ ಸಂಪರ್ಕಗೊಂಡಿಲ್ಲ. README ನ ಹಂತ 2 ಅನುಸರಿಸಿ.",noconn:"ಪಟ್ಟಿಗೆ ಸಂಪರ್ಕ ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ ಪುಟವನ್ನು ರಿಫ್ರೆಶ್ ಮಾಡಿ.",
   pWelcome:"ನಿಮ್ಮ ಮಗುವನ್ನು ಹುಡುಕುತ್ತಿದ್ದೀರಾ?",pIntro:"ಸಹಾಯ ಕೇಂದ್ರದಲ್ಲಿ ಸುರಕ್ಷಿತವಾಗಿ ಕಾಯುತ್ತಿರುವ ಮಕ್ಕಳನ್ನು ನೋಡಲು ನಿಮ್ಮ ಹೆಸರು ಮತ್ತು ಫೋನ್ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ.",yourName:"ನಿಮ್ಮ ಹೆಸರು",phone:"ಫೋನ್ ಸಂಖ್ಯೆ",see:"ಪಟ್ಟಿ ನೋಡಿ",
@@ -46,7 +46,7 @@ const T = {
   resetQ:"ಎಲ್ಲವನ್ನೂ ಅಳಿಸಬೇಕೆ?",resetT:"ಇದು ಎಲ್ಲಾ ಮಕ್ಕಳು ಮತ್ತು ಪೋಷಕರ ನೋಂದಣಿಗಳನ್ನು ಅಳಿಸುತ್ತದೆ. ಕಾರ್ಯಕ್ರಮ ಮುಗಿದ ನಂತರ ಮಾತ್ರ ಬಳಸಿ.",
   delQ:"ಈ ನಮೂದನ್ನು ಅಳಿಸಬೇಕೆ?",delT:"ತಪ್ಪಾದ ನಮೂದಿಗೆ ಮಾತ್ರ ಬಳಸಿ. ಮನೆಗೆ ಹೋದ ಮಗುವಿಗೆ 'ಪೋಷಕರಿಗೆ ಒಪ್ಪಿಸಲಾಗಿದೆ' ಒತ್ತಿ.",
   cleared:"ಎಲ್ಲವನ್ನೂ ಅಳಿಸಲಾಗಿದೆ",saveFail:"ಉಳಿಸಲಾಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",noWrite:"ಈ ಖಾತೆಗೆ ಅದನ್ನು ಮಾಡಲು ಅನುಮತಿ ಇಲ್ಲ.",
-  qrHead:"ಪೋಷಕರ QR ಕೋಡ್",qrHelp:"ಈ ಪುಟವನ್ನು ಮುದ್ರಿಸಿ ಪ್ರವೇಶದ್ವಾರ ಮತ್ತು ಸಹಾಯ ಕೇಂದ್ರದಲ್ಲಿ ಇಡಿ. ಪೋಷಕರು ಫೋನ್ ಕ್ಯಾಮೆರಾದಿಂದ ಸ್ಕ್ಯಾನ್ ಮಾಡುತ್ತಾರೆ.",print:"ಮುದ್ರಿಸಿ",edit:"ತಿದ್ದು",editHead:"ಮಗುವಿನ ವಿವರ ತಿದ್ದಿ",save:"ಉಳಿಸಿ",saved:"ಉಳಿಸಲಾಗಿದೆ",aAdd:"ಮಗುವನ್ನು ಸೇರಿಸಿ",searchP:"ಪೋಷಕರ ಹೆಸರು ಅಥವಾ ಫೋನ್ ಹುಡುಕಿ",noParents:"ಇನ್ನೂ ಯಾವುದೇ ಪೋಷಕರು ನೋಂದಾಯಿಸಿಲ್ಲ.",noMatchP:"ಈ ಹುಡುಕಾಟಕ್ಕೆ ಯಾವುದೇ ಪೋಷಕರು ಸಿಗಲಿಲ್ಲ.",hand1Q:"ಈ ಮಗುವನ್ನು ಪೋಷಕರಿಗೆ ಒಪ್ಪಿಸಬೇಕೆ?",hand1T:"ಪೋಷಕರು ಸರಿಯಾದ ವ್ಯಕ್ತಿಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ.",hand1Yes:"ಹೌದು, ಮುಂದುವರಿಸಿ",hand2Q:"ದಯವಿಟ್ಟು ಮತ್ತೊಮ್ಮೆ ಖಚಿತಪಡಿಸಿ",hand2T:"{name} ಈಗ ಪೋಷಕರ ಜೊತೆ ಇದ್ದಾರೆಯೇ? ಇದು ಹೆಸರನ್ನು ಪೋಷಕರ ಪಟ್ಟಿಯಿಂದ ತೆಗೆದುಹಾಕುತ್ತದೆ.",hand2Yes:"ಹೌದು, ಒಪ್ಪಿಸಲಾಗಿದೆ",foundAt:"ಸಿಕ್ಕ ಸ್ಥಳ",reportHead:"ಬೇರೆಯವರ ಮಗು ನಿಮಗೆ ಸಿಕ್ಕಿತೇ?",reportText:"ದಯವಿಟ್ಟು ಮಗುವನ್ನು ಕರೆದುಕೊಂಡು ಹೋಗಬೇಡಿ. ಮಗುವನ್ನು ಸಹಾಯ ಕೇಂದ್ರಕ್ಕೆ ಕರೆತನ್ನಿ ಅಥವಾ ತಕ್ಷಣ ಯಾವುದೇ ಸ್ವಯಂಸೇವಕರಿಗೆ ತಿಳಿಸಿ.",pwHead:"ನಿರ್ವಾಹಕರ ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ",pwText:"ಎಲ್ಲವನ್ನೂ ಅಳಿಸಲು, ನಿರ್ವಾಹಕರ ಪಾಸ್‌ವರ್ಡ್ ಅನ್ನು ಮತ್ತೊಮ್ಮೆ ನಮೂದಿಸಿ.",wrongPw:"ತಪ್ಪಾದ ಪಾಸ್‌ವರ್ಡ್. ಏನನ್ನೂ ಅಳಿಸಲಾಗಿಲ್ಲ.",clearNow:"ಎಲ್ಲವನ್ನೂ ಅಳಿಸಿ"}
+  qrHead:"ಪೋಷಕರ QR ಕೋಡ್",qrHelp:"ಈ ಪುಟವನ್ನು ಮುದ್ರಿಸಿ ಪ್ರವೇಶದ್ವಾರ ಮತ್ತು ಸಹಾಯ ಕೇಂದ್ರದಲ್ಲಿ ಇಡಿ. ಪೋಷಕರು ಫೋನ್ ಕ್ಯಾಮೆರಾದಿಂದ ಸ್ಕ್ಯಾನ್ ಮಾಡುತ್ತಾರೆ.",print:"ಮುದ್ರಿಸಿ",edit:"ತಿದ್ದು",editHead:"ಮಗುವಿನ ವಿವರ ತಿದ್ದಿ",save:"ಉಳಿಸಿ",saved:"ಉಳಿಸಲಾಗಿದೆ",aAdd:"ಮಗುವನ್ನು ಸೇರಿಸಿ",searchP:"ಪೋಷಕರ ಹೆಸರು ಅಥವಾ ಫೋನ್ ಹುಡುಕಿ",noParents:"ಇನ್ನೂ ಯಾವುದೇ ಪೋಷಕರು ನೋಂದಾಯಿಸಿಲ್ಲ.",noMatchP:"ಈ ಹುಡುಕಾಟಕ್ಕೆ ಯಾವುದೇ ಪೋಷಕರು ಸಿಗಲಿಲ್ಲ.",hand1Q:"ಈ ಮಗುವನ್ನು ಪೋಷಕರಿಗೆ ಒಪ್ಪಿಸಬೇಕೆ?",hand1T:"ಪೋಷಕರು ಸರಿಯಾದ ವ್ಯಕ್ತಿಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ.",hand1Yes:"ಹೌದು, ಮುಂದುವರಿಸಿ",hand2Q:"ದಯವಿಟ್ಟು ಮತ್ತೊಮ್ಮೆ ಖಚಿತಪಡಿಸಿ",hand2T:"{name} ಈಗ ಪೋಷಕರ ಜೊತೆ ಇದ್ದಾರೆಯೇ? ಇದು ಹೆಸರನ್ನು ಪೋಷಕರ ಪಟ್ಟಿಯಿಂದ ತೆಗೆದುಹಾಕುತ್ತದೆ.",hand2Yes:"ಹೌದು, ಒಪ್ಪಿಸಲಾಗಿದೆ",foundAt:"ಸಿಕ್ಕ ಸ್ಥಳ",lrHead:"ನಿಮ್ಮ ಮಗು ಕಳೆದುಹೋಗಿದೆಯೇ?",lrIntro:"ನಿಮ್ಮ ಮಗು ಸಿಗುತ್ತಿಲ್ಲವೇ? ಇಲ್ಲಿ ಸ್ವಯಂಸೇವಕರಿಗೆ ತಿಳಿಸಿ. ಅವರು ನಿಮ್ಮ ಮಗುವನ್ನು ಹುಡುಕುತ್ತಾರೆ.",lrName:"ಮಗುವಿನ ಪೂರ್ಣ ಹೆಸರು",lrPhoto:"ಮಗುವಿನ ಫೋಟೋ (ಐಚ್ಛಿಕ)",lrSend:"ಕಳೆದುಹೋದ ಮಗುವಿನ ಬಗ್ಗೆ ತಿಳಿಸಿ",lrSent:"ಸ್ವಯಂಸೇವಕರಿಗೆ ತಿಳಿಸಲಾಗಿದೆ",lrMine:"ನಿಮ್ಮ ವರದಿಗಳು",lrRemoveNote:"ನಿಮ್ಮ ಮಗು ಸಿಕ್ಕಿದ್ದರೆ, ದಯವಿಟ್ಟು ಇಲ್ಲಿಂದ ಹೆಸರನ್ನು ತೆಗೆದುಹಾಕಿ.",lrFoundBtn:"ಸಿಕ್ಕಿದೆ, ತೆಗೆದುಹಾಕಿ",lrRemoved:"ತೆಗೆದುಹಾಕಲಾಗಿದೆ",lrList:"ಪೋಷಕರಿಂದ ಕಳೆದುಹೋದ ಮಕ್ಕಳ ವರದಿಗಳು",lrNone:"ಯಾವುದೇ ವರದಿಗಳಿಲ್ಲ.",lrBy:"ಪೋಷಕರು",lrRemoveQ:"ಈ ವರದಿಯನ್ನು ತೆಗೆದುಹಾಕಬೇಕೆ?",lrRemoveT:"ಮಗು ಸಿಕ್ಕಿದ್ದರೆ ಮಾತ್ರ ಇದನ್ನು ಮಾಡಿ.",needLr:"ಮಗುವಿನ ಪೂರ್ಣ ಹೆಸರು, ತರಗತಿ ಮತ್ತು ವಿಭಾಗವನ್ನು ನಮೂದಿಸಿ.",photoBig:"ಈ ಫೋಟೋ ಬಳಸಲಾಗಲಿಲ್ಲ. ಬೇರೆ ಫೋಟೋ ಪ್ರಯತ್ನಿಸಿ.",reportHead:"ಬೇರೆಯವರ ಮಗು ನಿಮಗೆ ಸಿಕ್ಕಿತೇ?",reportText:"ದಯವಿಟ್ಟು ಮಗುವನ್ನು ಕರೆದುಕೊಂಡು ಹೋಗಬೇಡಿ. ಮಗುವನ್ನು ಸಹಾಯ ಕೇಂದ್ರಕ್ಕೆ ಕರೆತನ್ನಿ ಅಥವಾ ತಕ್ಷಣ ಯಾವುದೇ ಸ್ವಯಂಸೇವಕರಿಗೆ ತಿಳಿಸಿ.",pwHead:"ನಿರ್ವಾಹಕರ ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ",pwText:"ಎಲ್ಲವನ್ನೂ ಅಳಿಸಲು, ನಿರ್ವಾಹಕರ ಪಾಸ್‌ವರ್ಡ್ ಅನ್ನು ಮತ್ತೊಮ್ಮೆ ನಮೂದಿಸಿ.",wrongPw:"ತಪ್ಪಾದ ಪಾಸ್‌ವರ್ಡ್. ಏನನ್ನೂ ಅಳಿಸಲಾಗಿಲ್ಲ.",clearNow:"ಎಲ್ಲವನ್ನೂ ಅಳಿಸಿ"}
 };
 
 export const $ = id => document.getElementById(id);
@@ -145,5 +145,48 @@ export function parentRows(list, q){
   const shown = list.filter(p => !q || String(p.name).toLowerCase().includes(q) || String(p.phone).includes(q.replace(/\D/g, "") || "~"));
   if (!shown.length) return `<tr><td colspan="3" class="mute">${esc(t(list.length ? "noMatchP" : "noParents"))}</td></tr>`;
   return shown.map(p => `<tr><td>${esc(p.name)}</td><td style="white-space:nowrap">${esc(p.phone)}</td><td style="white-space:nowrap">${esc(clock(p.at))}</td></tr>`).join("");
+}
+// Lost-child reports made by parents (collection "lostReports"). Only open ones (status "lost").
+export function watchReports(cb){
+  if (!fb) return;
+  return onSnapshot(collection(fb.db, "lostReports"), s => cb(s.docs.map(d => ({ ...d.data(), id: d.id })).filter(r => r.status === "lost").sort((a, b) => b.at - a.at)), () => {});
+}
+const safePhoto = p => typeof p === "string" && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p) ? p : "";
+export function reportRow(r){
+  const ph = safePhoto(r.photo);
+  const pic = ph ? `<a href="#" class="pic" data-pic="${esc(r.id)}"><img src="${ph}" alt=""></a>` : `<i class="dot lost" aria-hidden="true"></i>`;
+  return `<div class="kid">${pic}<div class="who"><div class="nm">${esc(r.name)} <span class="tag">${esc(t("class"))} ${esc(r.cls)}-${esc(r.sec)}</span></div><div class="meta"><b>${esc(t("lrBy"))}:</b> ${esc(r.parentName)} · ${esc(r.parentPhone)} · <span class="st">${esc(ago(r.at))}</span></div></div><div class="acts"><button class="btn sec sm" data-rm="${esc(r.id)}">${esc(t("del"))}</button></div></div>`;
+}
+// Volunteer/admin: show the reports list in el, with photo zoom and remove (with confirm).
+export function mountReports(el, deleteFn){
+  let list = [];
+  const draw = () => { el.innerHTML = list.length ? list.map(reportRow).join("") : `<div class="empty">${esc(t("lrNone"))}</div>`; };
+  el.addEventListener("click", e => {
+    const p = e.target.closest("[data-pic]");
+    if (p) { e.preventDefault(); const r = list.find(x => x.id === p.dataset.pic); if (r) { $("zoomImg").src = safePhoto(r.photo); $("zoom").classList.remove("hide"); } return; }
+    const b = e.target.closest("[data-rm]"); if (!b) return;
+    const r = list.find(x => x.id === b.dataset.rm); if (!r) return;
+    ask(t("lrRemoveQ"), r.name + " — " + t("lrRemoveT"), () => save(() => deleteFn(r.id)).then(ok => ok && toast(t("lrRemoved"))));
+  });
+  $("zoom").onclick = () => $("zoom").classList.add("hide");
+  onLang(draw);
+  watchReports(l => { list = l; draw(); });
+  return { get count(){ return list.length; } };
+}
+// Shrink a photo to a small JPEG (fits in the database).
+export function shrinkPhoto(file){
+  return new Promise((res, rej) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const s = Math.min(1, 480 / Math.max(img.width, img.height)), cv = document.createElement("canvas");
+      cv.width = Math.round(img.width * s); cv.height = Math.round(img.height * s);
+      cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height); URL.revokeObjectURL(url);
+      let q = 0.75, d = cv.toDataURL("image/jpeg", q);
+      while (d.length > 200000 && q > 0.3) { q -= 0.15; d = cv.toDataURL("image/jpeg", q); }
+      d.length > 200000 ? rej(new Error("big")) : res(d);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error("bad")); };
+    img.src = url;
+  });
 }
 export const logout = () => fb && signOut(fb.auth);

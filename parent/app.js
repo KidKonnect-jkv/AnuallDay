@@ -1,4 +1,4 @@
-import { fb, $, t, esc, store, start, onLang, kidRow, watchChildren, doc, setDoc } from "../assets/common.js";
+import { fb, $, t, esc, store, start, onLang, kidRow, watchChildren, doc, setDoc, updateDoc, collection, fillSelect, CLASSES, SECS, shrinkPhoto, save, toast, ask } from "../assets/common.js";
 
 let kids = [];
 // One check-in per phone: this device keeps the same entry, so a changed name or phone number replaces the old one.
@@ -36,6 +36,45 @@ $("pChange").onclick = e => {
   store.set("lc_parent", ""); render();
 };
 $("pSearch").oninput = render;
+
+// ---- Report a lost child ----
+let photo = "";
+const mine = () => { try { return JSON.parse(store.get("lc_reports") || "[]"); } catch(e){ return []; } };
+function renderMine(){
+  const m = mine();
+  $("mine").classList.toggle("hide", !m.length);
+  $("mineList").innerHTML = m.map(r => `<div class="kid"><i class="dot lost" aria-hidden="true"></i><div class="who"><div class="nm">${esc(r.name)} <span class="tag">${esc(t("class"))} ${esc(r.cls)}-${esc(r.sec)}</span></div></div><div class="acts"><button class="btn ok sm" data-mine="${esc(r.id)}">${esc(t("lrFoundBtn"))}</button></div></div>`).join("");
+}
+$("rPhoto").onchange = async () => {
+  const f = $("rPhoto").files[0]; photo = ""; $("rThumb").classList.add("hide"); $("rErr").textContent = "";
+  if (!f) return;
+  try { photo = await shrinkPhoto(f); $("rThumb").src = photo; $("rThumb").classList.remove("hide"); }
+  catch(e){ $("rPhoto").value = ""; $("rErr").textContent = t("photoBig"); }
+};
+$("rForm").onsubmit = async e => {
+  e.preventDefault();
+  const p = me(), name = $("rName").value.trim(), cls = $("rClass").value, sec = $("rSec").value;
+  if (!name || !cls || !sec) return $("rErr").textContent = t("needLr");
+  $("rErr").textContent = ""; $("rBtn").disabled = true;
+  const id = "r" + Date.now().toString(36) + Math.random().toString(36).slice(2, 12);
+  const ok = await save(() => setDoc(doc(fb.db, "lostReports", id), { name, cls, sec, photo, parentName: p.name, parentPhone: p.phone, status: "lost", at: Date.now() }));
+  $("rBtn").disabled = false;
+  if (!ok) return;
+  store.set("lc_reports", JSON.stringify([...mine(), { id, name, cls, sec }]));
+  $("rName").value = ""; $("rPhoto").value = ""; photo = ""; $("rThumb").classList.add("hide");
+  toast(t("lrSent")); renderMine();
+};
+$("mineList").onclick = e => {
+  const b = e.target.closest("[data-mine]"); if (!b) return;
+  const r = mine().find(x => x.id === b.dataset.mine); if (!r) return;
+  ask(t("lrRemoveQ"), r.name, async () => {
+    const ok = await save(() => updateDoc(doc(fb.db, "lostReports", r.id), { status: "found", closedAt: Date.now() }));
+    // If a volunteer already removed it, just forget it here too.
+    store.set("lc_reports", JSON.stringify(mine().filter(x => x.id !== r.id)));
+    renderMine(); if (ok) toast(t("lrRemoved"));
+  });
+};
+onLang(() => { fillSelect($("rClass"), CLASSES, "choose"); fillSelect($("rSec"), SECS, "choose"); renderMine(); });
 
 onLang(render);
 start();

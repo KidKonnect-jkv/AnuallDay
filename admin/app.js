@@ -1,4 +1,4 @@
-import { fb, $, t, esc, start, checkPassword, confirmHandover, watchParents, parentRows, addDoc, onLang, kidRow, watchChildren, fillSelect, CLASSES, SECS, toast, ask, save, clock, loginGate, logout, ADMIN_EMAILS, collection, doc, updateDoc, deleteDoc, onSnapshot, getDocs, writeBatch } from "../assets/common.js";
+import { fb, $, t, esc, start, mountReports, checkPassword, confirmHandover, watchParents, parentRows, addDoc, onLang, kidRow, watchChildren, fillSelect, CLASSES, SECS, toast, ask, save, clock, loginGate, logout, ADMIN_EMAILS, collection, doc, updateDoc, deleteDoc, onSnapshot, getDocs, writeBatch } from "../assets/common.js";
 
 let kids = [], parents = [], user = null, fStatus = "all", started = false;
 const isAdmin = u => !!u && ADMIN_EMAILS.map(e => e.toLowerCase()).includes(String(u.email).toLowerCase());
@@ -76,7 +76,7 @@ $("pwForm").onsubmit = async e => {
   catch(err){ $("pwYes").disabled = false; $("pwErr").textContent = t("wrongPw"); return; }
   $("pwYes").disabled = false; $("pwModal").classList.add("hide");
   const ok = await save(async () => {
-    for (const name of ["children", "parents"]) {
+    for (const name of ["children", "parents", "lostReports"]) {
       const snap = await getDocs(collection(fb.db, name));
       for (let i = 0; i < snap.docs.length; i += 400) {
         const batch = writeBatch(fb.db);
@@ -95,8 +95,10 @@ loginGate($("gate"), "signInA", u => {
   user = u; render();
   if (isAdmin(u) && !started) {
     started = true;
+    mountReports($("lrList"), id => deleteDoc(doc(fb.db, "lostReports", id)));
     watchChildren(list => { kids = list; render(); });
     watchParents(list => { parents = list; render(); });
   }
 });
 setInterval(render, 60000);
+new MutationObserver(() => { $("lrCount").textContent = $("lrList").querySelectorAll(".kid").length; }).observe($("lrList"), { childList: true });
